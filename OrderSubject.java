@@ -1,0 +1,21 @@
+
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class OrderSubject {
+    private List<Observer> observers = new ArrayList<>();
+    
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+    
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+    
+    public void notifyObservers(String orderId, String cakeType, String decorations) {
+        for (Observer observer : observers) {
+            observer.update(orderId, cakeType, decorations);
+        }
+    }
+}
